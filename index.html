@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta name="description" content="Play 1 Bull 1 Cow free online. Crack secret 4, 5, or 6-letter words in this classic Bulls and Cows deduction game—solo vs. computer or in 2-player mode." />
-
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>1Bull1Cow — Play Bulls and Cows Online</title>
@@ -1226,9 +1222,18 @@
       enter.className = "key";
       enter.textContent = "Enter";
       enter.style.minWidth = "70px";
-      enter.addEventListener("click", () => {
+      enter.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         if (gameOver) return;
-        if (guessInput.value.length === wordLength) btnGuess.click();
+        if (guessInput.value.length === wordLength) {
+          guessInput.blur();
+          document.activeElement && document.activeElement.blur();
+          setTimeout(() => {
+            guessInput.blur();
+            btnGuess.click();
+          }, 50);
+        }
       });
       actionRow.appendChild(back);
       actionRow.appendChild(enter);
@@ -1317,7 +1322,7 @@
       keyboardCard.style.display = "block";
       buildKeyboard();
       updateKeyboard();
-      guessInput.focus();
+      /* focus removed to avoid mobile keyboard */
     }
 
     function generateShareText() {
@@ -1452,7 +1457,7 @@
         shareArea.style.display = "block";
       }
 
-      guessInput.focus();
+      /* focus removed to avoid mobile keyboard */
     }
 
     // ===== Event Listeners =====
@@ -1801,8 +1806,16 @@ document.getElementById("instructions-back").addEventListener("click", () => {
       enter.className = "key";
       enter.textContent = "Enter";
       enter.style.minWidth = "70px";
-      enter.addEventListener("click", () => {
-        document.getElementById("btn-tutorial-guess").click();
+      enter.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const inp = document.getElementById("tutorial-input");
+        inp.blur();
+        document.activeElement && document.activeElement.blur();
+        setTimeout(() => {
+          inp.blur();
+          document.getElementById("btn-tutorial-guess").click();
+        }, 50);
       });
       actionRow.appendChild(back);
       actionRow.appendChild(enter);
