@@ -1346,8 +1346,11 @@
 
     function getWordList(length, noDups) {
       let list = COMMON[length] || COMMON[4];
+      // Only use words that are also valid guesses
+      const valid = WORD_SETS[length];
+      if (valid) list = list.filter(w => valid.has(w.toLowerCase()));
       if (noDups) list = list.filter(w => !hasDuplicates(w));
-      return list;
+      return list.length ? list : (COMMON[length] || COMMON[4]);
     }
 
     function startComputerGame() {
