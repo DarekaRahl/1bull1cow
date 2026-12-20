@@ -2,7 +2,7 @@
 
 A modern take on the classic 19th-century code-breaking word game. Unlike casual word games that reveal the exact position of every match, **1 Bull 1 Cow** challenges you to crack the hidden word through pure logic and deduction.
 
-👉 **[Play 1 Bull 1 Cow Live](https://netlify.app)**
+👉 **[Play 1 Bull 1 Cow Live](https://1bull1cow.netlify.app)**
 
 ---
 
@@ -59,7 +59,7 @@ Word lists are based on official Scrabble dictionaries (UK/Commonwealth spelling
 
 ## 💬 Feedback & Updates
 
-Found a bug or missing a word? Use the built-in **Support / Feedback** form directly inside [1 Bull 1 Cow](https://netlify.app) to report an issue or suggest improvements.
+Found a bug or missing a word? Use the built-in **Support / Feedback** form directly inside [1 Bull 1 Cow](https://1bull1cow.netlify.app) to report an issue or suggest improvements.
 
 ---
 
